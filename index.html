@@ -39,7 +39,19 @@ Object.assign(data,{
 "buenos dias":"Buenos dias!","buenas noches":"Buenas noches!",
 "مرحبا":"مرحبا! أنا زيتا.","كيف حالك":"بخير، شكرا! وأنت؟","ما اسمك":"اسمي زيتا.",
 "شكرا":"عفوا!","مع السلامة":"إلى اللقاء!","من أنت":"أنا زيتا، روبوت محادثة صغير.",
-"صباح الخير":"صباح النور!","مساء الخير":"مساء النور!"});
+"صباح الخير":"صباح النور!","مساء الخير":"مساء النور!",
+"chkon li khlak":"Dertni chi programmeur b Python o JavaScript.","chhal f3omrek":"Ana barnamaj, ma3ndich 3omr b l'ma3na l3adi.",
+"fin kayn":"Ana kayna online, f téléphone wla ordinateur dyalek.","wach nta robot":"Ih, ana chatbot sghir.",
+"3jbatni":"Chokran bzaf, farhan!","ma3jbatnich":"Sm7 lia, ghadi n7awel ntawr.","chno t9der dir":"N9der njawb 3la swal 3adiya, n7seb, o n3tik ma3loumat 3amma.",
+"3awed":"Wach bghiti n3awed chi 7aja m3ayna? Goul lia ach.","wach kat3ref koulchi":"La, 3ndi ghir chwiya dyal ma3loumat mas8oula f dictionnaire dyali.",
+"salam khoya":"Wa 3alaykom salam a khoya!","salam khti":"Wa 3alaykom salam a khti!",
+"chno akhbarek":"Labas l7amdulillah, o nta?","wach labass":"Labas, chokran!",
+"chhal howa 2 zaid 2":"4.","akbar madina f lmaghrib":"Dar l Beida (Casablanca).",
+"a9dam madina f lmaghrib":"Fes.","chhal mn sakan f lmaghrib":"Ta9riban 37 melyoun nsma.",
+"chno hiya 3asimat lmaghrib":"Rabat.","chno kay2kol fi lmaghrib":"Couscous, tajine, harira...",
+"kayn chi app khra bhalek":"Kayn bzaf dyal chatbots, walakin ana Zeta, machi b7al lokhrin!",
+"salam sa7bi":"Salam sa7bi! Kidayr?","ch7al saa daba":"Ma n3refch l'heure dyal daba b dakik, ghir l'heure f téléphone dyalek t9der tchoufha.",
+"nta mzyan":"Chokran bzaf, nta zwin ossi!","kifach tkhdem":"Kanqra l'message dyalek o kanqarn m3a les phrases li 3ndi, o kanjaweb b li a9rab."});
 try{Object.assign(data,JSON.parse(localStorage.getItem("zeta2")||"{}"))}catch(e){}
 const chat=document.getElementById("chat"), box=document.getElementById("msg");
 function show(who,text){chat.textContent+=who+": "+text+"\n";chat.scrollTop=chat.scrollHeight}
