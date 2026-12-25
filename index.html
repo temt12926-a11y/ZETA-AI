@@ -1,0 +1,56 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zeta</title>
+<meta name="claude:search" content="Zeta is a small chatbot that answers in Moroccan Darija. Type a message to chat, do simple sums or ask capital cities.">
+<style>:root{--bg:#fff;--fg:#111;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181818;--fg:#eee;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#181818;--fg:#eee;color-scheme:dark}
+html,body{height:100%}body{margin:0;font:16px sans-serif;display:flex;flex-direction:column;background:var(--bg);color:var(--fg)}
+#chat{flex:1;overflow:auto;padding:12px;white-space:pre-wrap}
+#bar{display:flex;gap:8px;padding:8px}input{flex:1;min-width:0;font-size:16px;padding:10px}</style>
+<div id="chat"></div>
+<div id="bar"><input id="msg" placeholder="Kteb hna..."><button id="go">Sift</button></div>
+<script>
+const CODE="2580"; // beddel l'code dyalek
+const data={"salam": "Salam! Mer7ba bik.", "salam alikom": "Wa 3alaykom salam!", "sbah lkhir": "Sbah nnour!", "labas": "Labas l7amdulillah, o nta?", "kidayr": "Mzyan, chokran! O nta?", "kirak": "Kolchi mzyan!", "chno smitek": "Smiti Zeta.", "choukran": "Bla jmil!", "lah ybarek fik": "Amin, o fik barak!", "htajitk f wahd l7aja": "Goul lia, ach bghiti?", "bslama": "Bslama, tal mera jaya!", "chhal mn jiha f lmaghrib": "12 jiha.", "imta st9el lmaghrib": "F 1956.", "chno hiya 3omlat lmaghrib": "Dirham.", "a3la jbel f lmaghrib": "Toubkal (4167 m).", "akbar mo7it f l3alam": "Lmo7it lhadi (Pacifique).", "akbar dawla f l3alam": "Russia.", "akbar 7ayawan f l3alam": "L7out lazra9 (baleine bleue).", "chhal mn kawkab": "8 dyal lkawakib f lmajmou3a chamsiya.", "a9rab kawkab l chams": "Mercure (3otared).", "f ach men daraja kaygli lma": "100 daraja (f mustawa lb7er).", "chhal mn youm f l3am": "365, o 366 f l3am lkabis.", "chhal mn 3dem f jism l insan": "206 3dem 3nd lkbir.", "sor3at do2": "Ta9riban 300 000 km f tanya.", "chno hiya python": "Lougha dyal lbarmaja sahla o m3rofa.", "chno hiya ai": "Dakae stina3i: baramij kaydiro 7wayj khasshom tfkir."}, capitals={"maghrib": "Rabat", "jazair": "Alger", "tounes": "Tunis", "misr": "Le Caire", "fransa": "Paris", "spanya": "Madrid", "italya": "Rome", "almanya": "Berlin", "portugal": "Lisbonne", "inglatera": "Londres", "amrika": "Washington", "canada": "Ottawa", "russia": "Moscou", "china": "Pekin", "japon": "Tokyo", "turkiya": "Ankara", "sa3oudiya": "Riyad", "qatar": "Doha", "senegal": "Dakar", "mauritanie": "Nouakchott", "brazil": "Brasilia"};
+let owner=false;
+Object.assign(data,{
+"slm":"Salam! Mer7ba bik.","slam":"Salam! Mer7ba bik.","cc":"Coucou! Labas?",
+"salut":"Salut! Labas?","hi":"Hi! Mer7ba bik.","cv":"Hamdullah, o nta?",
+"wa fin":"Hna! Kidayr?","labas 3lik":"Labas l7amdulillah, o nta?",
+"hamdullah":"Lhamdulillah dima!","mzyan":"Tbarkellah!","bye":"Bslama, tal mera jaya!",
+"chhal mn dawla kayna f l3alam":"195 dawla (193 f l'Umam L'Mottahida o 2 mouraqibin).",
+"ok":"Wakha! Ila 7tajiti chi 7aja, golha lia.",
+"malk":"Ma 3ndi walo, kolchi mzyan!"});
+try{Object.assign(data,JSON.parse(localStorage.getItem("zeta2")||"{}"))}catch(e){}
+const chat=document.getElementById("chat"), box=document.getElementById("msg");
+function show(who,text){chat.textContent+=who+": "+text+"\n";chat.scrollTop=chat.scrollHeight}
+// ch7al kaytchabho joj jmal (0 7ta 1)
+function sim(a,b){const g=s=>{const r=[];for(let i=0;i<s.length-1;i++)r.push(s.slice(i,i+2));return r};
+const x=g(a),y=g(b);if(!x.length||!y.length)return a===b?1:0;let n=0;
+for(const p of x){const i=y.indexOf(p);if(i>-1){n++;y.splice(i,1)}}return 2*n/(x.length+g(b).length)}
+function reply(m){
+const c=m.match(/(\d+(?:\.\d+)?)\s*(\+|-|\*|x|\/|zaid|na9es|fois|9sm)\s*(\d+(?:\.\d+)?)/);
+if(c){const a=+c[1],b=+c[3],o=c[2];
+if(o==="+"||o==="zaid")return a+b;if(o==="-"||o==="na9es")return a-b;
+if(o==="*"||o==="x"||o==="fois")return a*b;return b?a/b:"Ma ymknch n9smo 3la 0."}
+if(/3asima|capital/.test(m)){const p=Object.keys(capitals).find(p=>m.includes(p));if(p)return capitals[p]}
+if(m.includes("sa3a"))return new Date().toTimeString().slice(0,5);
+if(m.includes("tarikh lyoum"))return new Date().toLocaleDateString("fr-FR");
+if(m.includes("smit"))return "Smiti Zeta.";
+let best=null,s=0.65;for(const k in data){const v=sim(m,k);if(v>s){s=v;best=k}}
+return best?data[best]:null}
+function send(){const raw=box.value.trim(),m=raw.toLowerCase();if(!m)return;box.value="";
+if(m==="admin "+CODE){owner=true;show("Zeta","Mer7ba a moul l'app! Bach t3ellemni kteb: swal = jawab");return}
+show("Nta",raw);
+const i=raw.indexOf("=");
+if(owner&&i>0){const q=raw.slice(0,i).trim().toLowerCase(),r=raw.slice(i+1).trim();
+if(q&&r){data[q]=r;
+try{const o=JSON.parse(localStorage.getItem("zeta2")||"{}");o[q]=r;localStorage.setItem("zeta2",JSON.stringify(o))}catch(e){}
+show("Zeta","Chokran, 7fedtha!");return}}
+const r=reply(m);
+show("Zeta",r!==null?r:owner?"Ma kan3refhach. Bach t3ellemni kteb: swal = jawab":"Sm7 lia, had l7aja ma kan3refhach.")}
+document.getElementById("go").onclick=send;
+box.onkeydown=e=>{if(e.key==="Enter")send()};
+show("Zeta","Salam! Ana Zeta.");
+</script>
