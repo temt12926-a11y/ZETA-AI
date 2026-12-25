@@ -2,6 +2,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zeta</title>
 <meta name="claude:search" content="Zeta is a small chatbot that answers in Moroccan Darija. Type a message to chat, do simple sums or ask capital cities.">
+<meta property="og:title" content="Zeta">
+<meta property="og:description" content="Zeta, dialogue bi darija. Kteb message o jaweb f ghomdat.">
+<meta property="og:image" content="https://temt12926-a11y.github.io/ZETA-AI/og-image.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://temt12926-a11y.github.io/ZETA-AI/">
+<meta name="twitter:card" content="summary_large_image">
 <style>:root{--bg:#fff;--fg:#111;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181818;--fg:#eee;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#181818;--fg:#eee;color-scheme:dark}
@@ -21,7 +27,19 @@ Object.assign(data,{
 "hamdullah":"Lhamdulillah dima!","mzyan":"Tbarkellah!","bye":"Bslama, tal mera jaya!",
 "chhal mn dawla kayna f l3alam":"195 dawla (193 f l'Umam L'Mottahida o 2 mouraqibin).",
 "ok":"Wakha! Ila 7tajiti chi 7aja, golha lia.",
-"malk":"Ma 3ndi walo, kolchi mzyan!"});
+"malk":"Ma 3ndi walo, kolchi mzyan!",
+"hello":"Hi! I'm Zeta.","how are you":"I'm good, thanks! And you?","what is your name":"My name is Zeta.",
+"thank you":"You're welcome!","thanks":"You're welcome!","good morning":"Good morning!","bye bye":"Goodbye, see you soon!",
+"who are you":"I'm Zeta, a small chatbot.","yes":"Ok, got it.","no":"Ok, no problem.",
+"bonjour":"Bonjour ! Je suis Zeta.","salut ca va":"Ca va bien, merci ! Et toi ?","comment tu t'appelles":"Je m'appelle Zeta.",
+"comment ca va":"Ca va bien, merci ! Et toi ?","merci":"Avec plaisir !","au revoir":"Au revoir, a bientot !",
+"qui es tu":"Je suis Zeta, un petit chatbot.","bonsoir":"Bonsoir !","comment allez vous":"Tres bien, merci ! Et vous ?",
+"hola":"Hola! Soy Zeta.","como estas":"Bien, gracias! Y tu?","como te llamas":"Me llamo Zeta.",
+"gracias":"De nada!","adios":"Adios, hasta pronto!","quien eres":"Soy Zeta, un pequeno chatbot.",
+"buenos dias":"Buenos dias!","buenas noches":"Buenas noches!",
+"مرحبا":"مرحبا! أنا زيتا.","كيف حالك":"بخير، شكرا! وأنت؟","ما اسمك":"اسمي زيتا.",
+"شكرا":"عفوا!","مع السلامة":"إلى اللقاء!","من أنت":"أنا زيتا، روبوت محادثة صغير.",
+"صباح الخير":"صباح النور!","مساء الخير":"مساء النور!"});
 try{Object.assign(data,JSON.parse(localStorage.getItem("zeta2")||"{}"))}catch(e){}
 const chat=document.getElementById("chat"), box=document.getElementById("msg");
 function show(who,text){chat.textContent+=who+": "+text+"\n";chat.scrollTop=chat.scrollHeight}
@@ -49,7 +67,7 @@ if(q&&r){data[q]=r;
 try{const o=JSON.parse(localStorage.getItem("zeta2")||"{}");o[q]=r;localStorage.setItem("zeta2",JSON.stringify(o))}catch(e){}
 show("Zeta","Chokran, 7fedtha!");return}}
 const r=reply(m);
-show("Zeta",r!==null?r:owner?"Ma kan3refhach. Bach t3ellemni kteb: swal = jawab":"Sm7 lia, had l7aja ma kan3refhach.")}
+show("Zeta",r!==null?r:owner?"Ma kan3refhach. Bach t3ellemni kteb: swal = jawab":"Sm7 lia, had l7aja ma kan3refhach. / Sorry, I don't know this one. / Desole, je ne connais pas celle-ci.")}
 document.getElementById("go").onclick=send;
 box.onkeydown=e=>{if(e.key==="Enter")send()};
 show("Zeta","Salam! Ana Zeta.");
